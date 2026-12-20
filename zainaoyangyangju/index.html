@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>挠痒痒俱乐部_轻松解压体验_城市会员社群</title>
+<meta name="description" content="挠痒痒俱乐部是一个以轻松解压、温和互动为核心的城市会员社群，提供体验项目、活动日历、会员权益与新人指南，让你在安全规则下找回放松与欢笑。">
+<meta name="keywords" content="挠痒痒俱乐部,解压体验,城市会员社群,放松活动,会员权益">
+<meta property="og:title" content="挠痒痒俱乐部_轻松解压体验_城市会员社群">
+<meta property="og:description" content="一个以安全、舒适、自愿为前提的轻松解压社群，提供体验项目、活动日历与会员权益。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#5b4bdb;
+  --brand-2:#7c6cf0;
+  --accent:#ffb64d;
+  --ink:#1f2437;
+  --ink-2:#4a5168;
+  --muted:#7a8299;
+  --line:#e3e6f0;
+  --bg:#f6f7fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,36,55,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0;margin:0}
+.wrap{width:min(100% - 2rem,var(--maxw));margin:0 auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip-link:focus{left:1rem;top:1rem;border-radius:8px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--ink);letter-spacing:.5px}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:1rem;
+}
+.nav-toggle{
+  display:none;background:var(--bg);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--ink);cursor:pointer;
+}
+.main-nav ul{display:flex;align-items:center;gap:.2rem}
+.main-nav a{
+  display:block;padding:.5rem .78rem;border-radius:10px;color:var(--ink-2);
+  font-size:.95rem;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:#eef0ff;color:var(--brand)}
+.main-nav a.active{color:var(--brand);background:#eef0ff;font-weight:600}
+.main-nav a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.header-cta{
+  background:var(--brand);color:#fff;padding:.55rem 1.05rem;border-radius:999px;
+  font-size:.92rem;font-weight:600;white-space:nowrap;transition:transform .2s,background .2s;
+}
+.header-cta:hover{background:#4a3bc4;transform:translateY(-1px)}
+
+/* hero */
+.hero{
+  background:linear-gradient(160deg,#efeefe 0%,#f7f8ff 45%,#fff7ec 100%);
+  padding:3.2rem 0 2.6rem;position:relative;overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .85rem;font-size:.83rem;color:var(--brand);font-weight:600;
+  box-shadow:var(--shadow);
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.25;margin:1rem 0 .9rem;letter-spacing:-.5px;
+}
+.hero h1 span{
+  background:linear-gradient(120deg,var(--brand),var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{font-size:1.02rem;color:var(--ink-2);margin:0 0 1.5rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.4rem}
+.btn{
+  display:inline-block;padding:.78rem 1.5rem;border-radius:999px;font-weight:600;
+  font-size:.96rem;cursor:pointer;border:1px solid transparent;transition:all .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(91,75,219,.28)}
+.btn-primary:hover{background:#4a3bc4;transform:translateY(-2px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn:focus-visible{outline:3px solid rgba(91,75,219,.45);outline-offset:2px}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;padding-top:1.1rem;border-top:1px solid var(--line)}
+.hero-stats div strong{display:block;font-size:1.4rem;color:var(--brand)}
+.hero-stats div span{font-size:.84rem;color:var(--muted)}
+.hero-figure{
+  border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(91,75,219,.18);
+  border:6px solid #fff;transform:rotate(1.2deg);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* section base */
+section{padding:3.6rem 0}
+.section-head{max-width:44rem;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.4rem,2.8vw,1.95rem);margin:0 0 .6rem;line-height:1.35}
+.section-head p{color:var(--ink-2);margin:0;font-size:.98rem}
+.kicker{color:var(--brand);font-weight:700;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:.4rem}
+
+/* about */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center}
+.about-text p{color:var(--ink-2);margin:0 0 1rem}
+.about-list{display:grid;gap:.85rem;margin-top:1.4rem}
+.about-list li{
+  display:flex;gap:.7rem;align-items:flex-start;background:var(--bg);
+  border-radius:12px;padding:.85rem 1rem;font-size:.94rem;color:var(--ink-2);
+}
+.about-list li b{color:var(--ink)}
+.dot{
+  width:9px;height:9px;border-radius:50%;background:var(--brand);
+  margin-top:.62rem;flex:none;
+}
+.about-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.about-figure img{aspect-ratio:3/4;object-fit:cover;width:100%}
+
+/* filter/search */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1rem;box-shadow:var(--shadow);margin-bottom:1.8rem;
+}
+.search-box{
+  flex:1 1 240px;display:flex;align-items:center;gap:.5rem;
+  border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;background:var(--bg);
+}
+.search-box input{border:0;background:transparent;outline:none;flex:1;font-size:.95rem;color:var(--ink)}
+.search-box input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.38rem .9rem;font-size:.88rem;color:var(--ink-2);cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(31,36,55,.12);border-color:#d5d9f2}
+.card-media{position:relative;overflow:hidden}
+.card-media img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.05)}
+.tag{
+  position:absolute;left:.8rem;top:.8rem;background:rgba(31,36,55,.78);color:#fff;
+  font-size:.75rem;padding:.22rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.08rem;margin:0}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin:0}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line)}
+.card-actions{display:flex;gap:.5rem;margin-top:.9rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:.35rem .8rem;font-size:.83rem;
+  cursor:pointer;color:var(--ink-2);transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.icon-btn.liked{background:#ffeef1;border-color:#ffc2cd;color:#e0396a}
+.icon-btn.saved{background:#eef7f1;border-color:#bdeaCD;color:#1c8a55}
+.icon-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2.4rem 1rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* schedule */
+.schedule{background:#fff}
+.schedule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.slot{
+  border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;background:var(--bg);
+  transition:border-color .2s,transform .2s;
+}
+.slot:hover{border-color:var(--brand);transform:translateY(-3px)}
+.slot time{display:block;font-weight:700;color:var(--brand);font-size:.9rem}
+.slot h3{font-size:1.02rem;margin:.5rem 0 .35rem}
+.slot p{font-size:.88rem;color:var(--ink-2);margin:0}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-top:2.2rem}
+.fact{background:var(--bg);border-radius:14px;padding:1.3rem;text-align:center;border:1px solid var(--line)}
+.fact strong{display:block;font-size:1.85rem;color:var(--brand);line-height:1.2}
+.fact span{font-size:.85rem;color:var(--muted)}
+
+/* values */
+.values{background:linear-gradient(180deg,#fff,#f3f4fd)}
+.value-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.6rem}
+.value-col{background:#fff;border-radius:var(--radius);padding:1.5rem;border:1px solid var(--line);box-shadow:var(--shadow)}
+.value-col h3{margin:.7rem 0 .5rem;font-size:1.08rem}
+.value-col p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.value-ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;
+  background:#eef0ff;color:var(--brand);
+}
+
+/* faq */
+.faq{background:#fff}
+.faq-list{display:grid;gap:.7rem;max-width:52rem}
+.faq-item{border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:var(--brand)}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;cursor:pointer;
+  padding:1rem 1.15rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:#f9f9ff}
+.faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.faq-q .plus{
+  width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--brand);
+  display:grid;place-items:center;font-size:1rem;flex:none;transition:transform .25s,background .25s;
+}
+.faq-item.open .plus{background:var(--brand);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.15rem}
+.faq-a p{margin:0 0 1rem;font-size:.93rem;color:var(--ink-2)}
+
+/* join band */
+.join{
+  background:linear-gradient(135deg,var(--brand),#7c6cf0 55%,#ffb64d);
+  color:#fff;border-radius:24px;padding:2.4rem;text-align:center;margin:2rem auto;
+  box-shadow:0 22px 50px rgba(91,75,219,.28);
+}
+.join h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 .7rem}
+.join p{margin:0 auto 1.4rem;max-width:38em;color:rgba(255,255,255,.92);font-size:.96rem}
+.join .btn-primary{background:#fff;color:var(--brand);box-shadow:none}
+.join .btn-primary:hover{background:#f2f0ff}
+.join-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+.site-footer{background:#1f2437;color:#c9cee0;padding:3rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer-brand .logo{color:#fff}
+.footer-brand p{font-size:.9rem;color:#a7aec7;margin:.9rem 0 0}
+.footer-grid h4{color:#fff;font-size:.98rem;margin:0 0 .9rem}
+.footer-grid li{margin-bottom:.5rem}
+.footer-grid a{font-size:.9rem;color:#a7aec7;transition:color .2s}
+.footer-grid a:hover{color:#ffb64d}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;padding-top:1.2rem;font-size:.82rem;color:#8b93ad}
+.footer-bottom a{color:#ffb64d}
+
+/* toast + modal + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:rgba(31,36,55,.94);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(31,36,55,.5);backdrop-filter:blur(3px);
+  display:none;place-items:center;padding:1.2rem;z-index:100;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:20px;max-width:520px;width:100%;padding:1.8rem;
+  box-shadow:0 30px 70px rgba(0,0,0,.3);max-height:88vh;overflow:auto;
+}
+.modal h3{margin:0 0 .6rem;font-size:1.2rem}
+.modal p{font-size:.93rem;color:var(--ink-2);margin:0 0 1rem}
+.modal-form{display:grid;gap:.7rem}
+.modal-form input,.modal-form textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;
+  font-size:.94rem;font-family:inherit;background:var(--bg);color:var(--ink);
+}
+.modal-form input:focus,.modal-form textarea:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.modal-actions{display:flex;gap:.7rem;justify-content:flex-end;margin-top:.4rem}
+.btn-sm{padding:.55rem 1.2rem;font-size:.9rem}
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  display:grid;place-items:center;box-shadow:0 10px 24px rgba(91,75,219,.4);
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:all .25s;z-index:70;
+}
+.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-top:hover{background:#4a3bc4}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid,.about-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{transform:none;max-width:620px;margin:0 auto}
+  .about-figure{max-width:460px;margin:0 auto}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  section{padding:2.6rem 0}
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 1rem 1rem;box-shadow:0 14px 30px rgba(31,36,55,.1);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;align-items:stretch;gap:.2rem}
+  .main-nav a{padding:.7rem .8rem}
+  .header-cta{display:none}
+  .hero{padding:2.4rem 0 2rem}
+  .hero-stats{gap:1.1rem}
+  .cards{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:1.6rem}
+  .join{padding:1.8rem 1.2rem;border-radius:18px}
+  .filter-bar{padding:.8rem}
+}
+@media (max-width:480px){
+  .hero h1{font-size:1.7rem}
+  .hero-actions .btn{width:100%;text-align:center}
+  .fact strong{font-size:1.5rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="挠痒痒俱乐部首页">
+      <span class="logo-mark" aria-hidden="true">挠</span>
+      <span>挠痒痒俱乐部</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about" class="nav-link">关于俱乐部</a></li>
+        <li><a href="#projects" class="nav-link">体验项目</a></li>
+        <li><a href="#schedule" class="nav-link">活动日历</a></li>
+        <li><a href="#values" class="nav-link">安全与规则</a></li>
+        <li><a href="#faq" class="nav-link">常见问题</a></li>
+        <li><a href="#join" class="nav-link">加入我们</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#join">免费体验</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">✦ 城市轻解压社群 · 2026 冬季开放</span>
+        <h1 id="hero-title">在<span>挠痒痒俱乐部</span>，把紧绷的大笑回来</h1>
+        <p class="lead">挠痒痒俱乐部是一群热爱轻松互动的人组成的城市会员社群。我们相信，一次恰到好处的欢笑，能让人从工作与生活的紧绷里松下来。所有体验都在自愿、安全、舒适的边界内进行，由经过培训的引导员陪同完成。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">预约首次体验</a>
+          <a class="btn btn-ghost" href="#projects">查看体验项目</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4,200+</strong><span>累计会员人次</span></div>
+          <div><strong>26</strong><span>项安全体验项目</span></div>
+          <div><strong>4.9 / 5</strong><span>会员体验评分</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80" alt="挠痒痒俱乐部会员在明亮的活动空间里轻松交谈与微笑">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <span class="kicker">About Us</span>
+          <h2 id="about-title">挠痒痒俱乐部是什么</h2>
+          <p>挠痒痒俱乐部诞生于 2021 年冬天，最初只是几位朋友在周末聚会时的小游戏，后来逐渐发展成一个有固定场地、有成套流程、有明确规则的城市会员社群。我们关注的不是噱头，而是真实的放松感——当一个人愿意放下警惕、笑出声来，压力往往就在那一刻被悄悄释放。</p>
+          <p>俱乐部的活动分为公开体验日与会员专属场次。每个场次都配备引导员与安全员，入场前会进行完整的边界确认，任何环节都可以随时说不。我们把“随时退出”写进规则，而不是只写在宣传语里。</p>
+          <ul class="about-list">
+            <li><span class="dot" aria-hidden="true"></span><span><b>自愿原则：</b>所有互动必须双方明确同意，任何时候都可以立即停止，无需解释。</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span><b>分级项目：</b>从轻度放松到进阶互动，会员按舒适度自由选择，不做强制.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span><b>干净环境：</b>每次活动前后清洁消毒，提供一次性用品与独立休息区。</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span><b>心理支持：</b>常驻陪伴志愿者接受过基础心理安全培训，可随时沟通。</span></li>
+          </ul>
+        </div>
+        <figure class="about-figure">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="挠痒痒俱乐部成员围坐交流，气氛轻松愉快的活动场景">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Projects</span>
+        <h2 id="projects-title">挠痒痒俱乐部体验项目</h2>
+        <p>以下项目按舒适度分级，支持关键词搜索与标签筛选。点击卡片上的点赞与收藏，可以记录你感兴趣的内容；刷新页面后状态将重置为初始演示态。</p>
+      </div>
+
+      <div class="filter-bar reveal" role="search" aria-label="体验项目筛选">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="projectSearch" placeholder="搜索项目名称或关键词，如：放松、轻触、团体" aria-label="搜索体验项目">
+        </div>
+        <div class="chips" id="chipGroup" role="group" aria-label="按类别筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="放松">放松</button>
+          <button class="chip" data-filter="互动">互动</button>
+          <button class="chip" data-filter="团体">团体</button>
+          <button class="chip" data-filter="进阶">进阶</button>
+        </div>
+      </div>
+
+      <div class="cards" id="projectGrid"></div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Calendar</span>
+        <h2 id="schedule-title">2026 年 12 月活动日历</h2>
+        <p>预约请提前 24 小时在会籍通道完成登记，单场人数上限为 16 人，确保每位会员都能获得足够的关注与引导。</p>
+      </div>
+      <div class="schedule-grid reveal">
+        <article class="slot">
+          <time datetime="2026-12-05">12 月 5 日 · 周六 14:00</time>
+          <h3>新朋友开放日</h3>
+          <p>面向零基础新会员，全程以介绍、破冰与轻度放松体验为主，可全程旁观不参与。</p>
+        </article>
+        <article class="slot">
+          <time datetime="2026-12-09">12 月 9 日 · 周三 19:30</time>
+          <h3>下班后的轻笑声</h3>
+          <p>工作日晚间场，节奏舒缓，适合用来结束一天的疲惫，配备双引导员与休息区。</p>
+        </article>
+        <article class="slot">
+          <time datetime="2026-12-13">12 月 13 日 · 周日 10:30</time>
+          <h3>双人默契工作坊</h3>
+          <p>两两搭档完成信任与反应训练，强调沟通话术，结束后可参与经验分享圈。</p>
+        </article>
+        <article class="slot">
+          <time datetime="2026-12-19">12 月 19 日 · 周六 15:00</time>
+          <h3>进阶会员专场</h3>
+          <p>仅限完成三次基础场次的会员参加，含更高强度互动与更细致的边界确认流程。</p>
+        </article>
+        <article class="slot">
+          <time datetime="2026-12-24">12 月 24 日 · 周四 20:00</time>
+          <h3>平安夜狂欢放松夜</h3>
+          <p>轻音乐、热饮与团体小游戏，强调轻松气氛，活动上限 20 人，需提前预约。</p>
+        </article>
+        <article class="slot">
+          <time datetime="2026-12-27">12 月 27 日 · 周日 16:00</time>
+          <h3>年度会员分享会</h3>
+          <p>回顾一年来的故事与数据，邀请老会员分享体验心得，现场设有问答环节。</p>
+        </article>
+      </div>
+
+      <div class="facts reveal">
+        <div class="fact"><strong>98%</strong><span>首次体验者愿意再次参加</span></div>
+        <div class="fact"><strong>16 人</strong><span>单场人数上限</span></div>
+        <div class="fact"><strong>3 道</strong><span>入场前的边界确认流程</span></div>
+        <div class="fact"><strong>24h</strong><span>预约最小的提前时间</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values" id="values" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Safety</span>
+        <h2 id="values-title">安全、边界与俱乐部规则</h2>
+        <p>体验再好，也不能以牺牲安全感为代价。挠痒痒俱乐部把安全规则写在最显眼的位置，也写进每一位引导员的日常工作里。</p>
+      </div>
+      <div class="value-cols reveal">
+        <article class="value-col">
+          <div class="value-ico" aria-hidden="true">🛡️</div>
+          <h3>明确的同意机制</h3>
+          <p>每次互动前，参与者需通过口头或手势确认；更换搭档、更换部位或调整强度，都必须重新确认。拒绝不会带来任何后果。</p>
+        </article>
+        <article class="value-col">
+          <div class="value-ico" aria-hidden="true">🧼</div>
+          <h3>卫生与环境标准</h3>
+          <p>场地每场结束后全面清洁，提供一次性用品；活动区与休息区分开，保证喘息与隐私空间。</p>
+        </article>
+        <article class="value-col">
+          <div class="value-ico" aria-hidden="true">🤝</div>
+          <h3>专业引导陪伴</h3>
+          <p>引导员均经过 40 小时以上培训，内容涵盖沟通、急救常识与心理安全，现场始终有人关注每位会员的状态。</p>
+        </article>
+        <article class="value-col">
+          <div class="value-ico" aria-hidden="true">📝</div>
+          <h3>反馈与投诉通道</h3>
+          <p>活动结束后可匿名提交反馈，48 小时内响应。对引导员的投诉会进入独立的处理流程，确保不被忽略。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">关于挠痒痒俱乐部的常见问题</h2>
+        <p>点击问题即可展开答案。若你的疑问没有出现在这里，可以通过页面底部的投稿入口，或加入我们的会员群直接提问。</p>
+      </div>
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">第一次参加需要准备什么？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议穿着宽松舒适的衣物，提前 15 分钟到场。现场提供储物柜、一次性袜套与饮用水，无需自行携带用品。入场会由引导员完成一次简短沟通，确认你的边界和强度偏好。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如果中途感到不舒服怎么办？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>你可以随时说出安全词或做停止手势，活动会立即中止。引导员会先确认你的感受，再决定是否需要到休息区调整。中途退出不计入任何不良记录，也不会影响后续预约。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">会员费用与预约规则是怎样的？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>首次体验为免费开放日场次，正式会员按月结算，包含每周两场活动与一次进阶专场。活动名额需提前 24 小时预约，若临时无法参加，请在活动开始前 6 小时取消，避免占用名额。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以和朋友一起参加吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。结伴参加的人在预约时填写同伴编号即可安排在同一场次，但互动搭档仍由现场引导员按舒适度匹配，不强制与熟人配对。多数会员反馈，与朋友一同参加更容易放松。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">俱乐部适合哪些人群？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>适合希望在工作或学习之余获得放松、愿意在安全规则内尝试轻松互动的成年人。我们不建议在身体不适、处于急性情绪困扰阶段时参加，也明确不接受未成年人预约。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="join reveal">
+        <h2 id="join-title">现在就预约你的第一次笑声</h2>
+        <p>填写基本信息，我们会在 24 小时内与你确认场次与注意事项。首次体验免费，名额每场仅 16 人，建议尽早登记。</p>
+        <div class="join-actions">
+          <button class="btn btn-primary" id="openApply">填写预约信息</button>
+          <button class="btn btn-ghost" id="copyLink">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="挠痒痒俱乐部">
+          <span class="logo-mark" aria-hidden="true">挠</span>
+          <span>挠痒痒俱乐部</span>
+        </a>
+        <p>城市轻解压社群，以自愿、安全、舒适为前提，为会员提供轻松的互动体验与陪伴。版权所有 © 2026。</p>
+      </div>
+      <div>
+        <h4>探索</h4>
+        <ul>
+          <li><a href="#about">关于俱乐部</a></li>
+          <li><a href="#projects">体验项目</a></li>
+          <li><a href="#schedule">活动日历</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#values">安全与规则</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">预约体验</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li><a href="mailto:hello@ticklish-club.cn">hello@ticklish-club.cn</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>挠痒痒俱乐部 · 轻松解压体验 · 城市会员社群</span>
+      <span>本页内容用于品牌展示，活动时间以现场公告为准。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">预约首次体验</h3>
+    <p>请留下联系方式与期望场次，我们会在 24 小时内与你确认。信息仅用于本次预约。</p>
+    <form class="modal-form" id="applyForm">
+      <label>
+        <span style="font-size:.88rem;color:#4a5168">称呼</span>
+        <input type="text" name="name" required placeholder="例如：小林">
+      </label>
+      <label>
+        <span style="font-size:.88rem;color:#4a5168">联系方式</span>
+        <input type="text" name="contact" required placeholder="手机号或邮箱">
+      </label>
+      <label>
+        <span style="font-size:.88rem;color:#4a5168">期望场次</span>
+        <input type="text" name="slot" placeholder="例如：12 月 5 日新朋友开放日">
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="closeModal">取消</button>
+        <button type="submit" class="btn btn-primary btn-sm">提交预约</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"挠痒痒俱乐部",
+  "url":"https://www.ticklish-club.cn/",
+  "description":"挠痒痒俱乐部是一个以轻松解压、温和互动为核心的城市会员社群，提供体验项目、活动日历与会员权益。",
+  "email":"hello@ticklish-club.cn",
+  "foundingDate":"2021-12-01",
+  "areaServed":"中国大陆主要城市",
+  "sameAs":["https://www.ticklish-club.cn/"]
+}
+</script>
+
+<script>
+(function(){
+  // 移动导航折叠
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 收起':'☰ 菜单';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='☰ 菜单';
+    }
+  });
+
+  // 项目数据
+  var projects=[
+    {title:'轻触放松入门',tags:['放松'],desc:'从手部与肩颈开始，以轻柔节奏引导呼吸放松，适合首次体验者，全程可旁观。',level:'初级',img:'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?auto=format&fit=crop&w=800&q=80',alt:'挠痒痒俱乐部轻触放松入门项目的柔光活动空间'},
+    {title:'笑声呼吸训练',tags:['放松','互动'],desc:'结合腹式呼吸与笑声练习，帮助会员降低紧张感，节奏由引导员逐步推进。',level:'初级',img:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80',alt:'参与者在软垫上做笑声呼吸训练的放松姿态'},
+    {title:'双人默契搭档',tags:['互动'],desc:'两人一组完成信任与反应类小练习，重点在于沟通话术与节奏把握，不设强制任务。',level:'中级',img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80',alt:'两位会员搭档进行默契互动的微笑瞬间'},
+    {title:'团体欢乐时光',tags:['团体'],desc:'六至十二人的团体场次，通过小游戏建立适应感，结束后设有分享圈。',level:'中级',img:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',alt:'挠痒痒俱乐部团体欢乐时光中会员围坐欢笑'},
+    {title:'下班轻解压夜场',tags:['放松'],desc:'工作日晚间专属，灯光与音乐调暗，节奏舒缓，帮助会员从一天紧绷中慢慢松开。',level:'初级',img:'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80',alt:'夜间场次中会员闭目放松的安静画面'},
+    {title:'边界沟通工作坊',tags:['团体','互动'],desc:'围绕同意与边界展开的互动练习，学习如何清晰表达感受与拒绝，实用性强。',level:'中级',img:'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80',alt:'会员在工作坊中面对面练习边界沟通'},
+    {title:'进阶节奏挑战',tags:['进阶'],desc:'需要完成三次基础场次后报名，强度与变化更多，全程双引导员陪同与观察。',level:'进阶',img:'https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=800&q=80',alt:'进阶项目现场引导员与会员确认节奏'},
+    {title:'会员专属自在场',tags:['团体','进阶'],desc:'不设固定流程的自由交流与轻度互动，适合熟悉规则的老会员轻声放松。',level:'进阶',img:'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80',alt:'会员专属场次中会员轻松交谈的场景'},
+    {title:'静心·欢笑回声',tags:['放松','团体'],desc:'以安静开场、以笑声收尾的组合路线上半场冥想、下半场轻互动，张弛有度。',level:'初级',img:'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80',alt:'静心环节中会员坐在安静室内放松'}
+  ];
+
+  var grid=document.getElementById('projectGrid');
+  var searchInput=document.getElementById('projectSearch');
+  var chips=document.querySelectorAll('#chipGroup .chip');
+  var activeFilter='all';
+
+  function render(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    grid.innerHTML='';
+    var shown=0;
+    projects.forEach(function(p,i){
+      var matchFilter=(activeFilter==='all')||p.tags.indexOf(activeFilter)>-1;
+      var text=(p.title+p.desc+p.tags.join('')+p.level).toLowerCase();
+      var matchKw=!kw||text.indexOf(kw)>-1;
+      if(!matchFilter||!matchKw)return;
+      shown++;
+      var card=document.createElement('article');
+      card.className='card';
+      card.innerHTML=
+        '<div class="card-media"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy">'+
+        '<span class="tag">'+p.level+'</span></div>'+
+        '<div class="card-body"><h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
+        '<div class="card-meta"><span>标签：'+p.tags.join(' / ')+'</span><span>项目 '+(i+1)+'</span></div>'+
+        '<div class="card-actions">'+
+        '<button class="icon-btn like" type="button" aria-pressed="false"><span aria-hidden="true">♥</span> 点赞 <b class="num">'+(12+i*3)+'</b></button>'+
+        '<button class="icon-btn save" type="button" aria-pressed="false"><span aria-hidden="true">★</span> 收藏</button>'+
+        '</div></div>';
+      grid.appendChild(card);
+    });
+    if(shown===0){
+      var empty=document.createElement('p');
+      empty.className='empty';
+      empty.textContent='没有找到匹配「'+searchInput.value+'」的项目，试试更换关键词，或选择“全部”查看所有体验项目。';
+      grid.appendChild(empty);
+    }
+  }
+
+  grid.addEventListener('click',function(e){
+    var btn=e.target.closest('.icon-btn');
+    if(!btn)return;
+    if(btn.classList.contains('like')){
+      var num=btn.querySelector('.num');
+      var liked=btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      num.textContent=parseInt(num.textContent,10)+(liked?1:-1);
+    }else if(btn.classList.contains('save')){
+      var saved=btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      btn.innerHTML=saved?'<span aria-hidden="true">★</span> 已收藏':'<span aria-hidden="true">★</span> 收藏';
+    }
+  });
+
+  searchInput.addEventListener('input',render);
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+      activeFilter=c.getAttribute('data-filter');
+      render();
+    });
+  });
+  render();
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var isOpen=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',isOpen?'true':'false');
+      a.style.maxHeight=isOpen?a.scrollHeight+'px':'0px';
+    });
+  });
+
+  // 导航高亮
+  var links=document.querySelectorAll('.nav-link');
+  var sections=['about','projects','schedule','values','faq','join'].map(function(id){return document.getElementById(id);});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(l){
+            l.classList.toggle('active',l.getAttribute('href')==='#'+en.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){if(s)io.observe(s);});
+  }
+
+  // reveal 动效
+  var reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io2.unobserve(en.target);}
+      });
+    },{threshold:.12});
+    reveals.forEach(function(el){io2.observe(el);});
+  }else{
+    reveals.forEach(function(el){el.classList.add('in');});
+  }
+
+  // toast
+  var toast=document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // 复制链接
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，快分享给朋友吧');
+      },function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持一键复制，请手动复制地址栏链接');
+    }
+  });
+
+  // 预约弹窗
+  var mask=document.getElementById('modalMask');
+  var openBtn=document.getElementById('openApply');
+  var closeBtn=document.getElementById('closeModal');
+  var form=document.getElementById('applyForm');
+  function openModal(){
+    mask.classList.add('show');
+    var first=form.querySelector('input');
+    if(first)setTimeout(function(){first.focus();},60);
+  }
+  function closeModal(){mask.classList.remove('show');}
+  openBtn.addEventListener('click',openModal);
+  closeBtn.addEventListener('click',closeModal);
+  mask.addEventListener('click',function(e){if(e.target===mask)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    closeModal();
+    form.reset();
+    showToast('预约信息已提交，我们会尽快与你确认场次');
+  });
+
+  // 回到顶部
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
